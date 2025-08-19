@@ -1,0 +1,144 @@
+{
+    "last_node_id": 7,
+    "last_link_id": 6,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "DatasetBuilder",
+            "pos": [
+                100,
+                100
+            ],
+            "widgets_values": {
+                "image_dir": "./datasets/mccay_raw",
+                "size": 1024,
+                "crop_mode": "center",
+                "normalize": true,
+                "palette_reduce": 16,
+                "out_dir": "./datasets/mccay_prepared"
+            }
+        },
+        {
+            "id": 2,
+            "type": "CaptionPack",
+            "pos": [
+                350,
+                100
+            ],
+            "widgets_values": {
+                "dataset_path": "./datasets/mccay_prepared",
+                "trigger_token": "mccaystyle",
+                "style_tags": "pen-and-ink, early 1900s newspaper comic, crosshatching, flat spot colors, art nouveau",
+                "dropout": 0.1
+            }
+        },
+        {
+            "id": 3,
+            "type": "LoRATrain",
+            "pos": [
+                600,
+                100
+            ],
+            "widgets_values": {
+                "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+                "dataset_path": "./datasets/mccay_prepared",
+                "annotations": "./datasets/mccay_prepared/train_annotations.jsonl",
+                "rank": 12,
+                "alpha": 12,
+                "lr_unet": 5e-5,
+                "lr_te": 1e-5,
+                "steps": 8000,
+                "batch": 2,
+                "max_res": 1024,
+                "precision": "fp16",
+                "output_dir": "./training_outputs/mccay_lora"
+            }
+        },
+        {
+            "id": 4,
+            "type": "LoRAExport",
+            "pos": [
+                850,
+                100
+            ],
+            "widgets_values": {
+                "lora_path": "./training_outputs/mccay_lora/last.safetensors",
+                "name": "mccay_sdxl",
+                "trigger_token": "mccaystyle",
+                "notes": "Winsor McCay Little Nemo style LoRA",
+                "dest_dir": "./ComfyUI/models/loras"
+            }
+        },
+        {
+            "id": 5,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                100,
+                350
+            ],
+            "widgets_values": [
+                "stabilityai/stable-diffusion-xl-base-1.0"
+            ]
+        },
+        {
+            "id": 6,
+            "type": "LoraLoader",
+            "pos": [
+                350,
+                350
+            ],
+            "widgets_values": [
+                "./ComfyUI/models/loras/mccay_sdxl.safetensors",
+                0.75
+            ]
+        },
+        {
+            "id": 7,
+            "type": "KSampler",
+            "pos": [
+                600,
+                350
+            ],
+            "widgets_values": {
+                "seed": 12345,
+                "steps": 30,
+                "cfg": 5.5,
+                "sampler_name": "dpmpp_2m",
+                "scheduler": "karras",
+                "denoise": 1.0
+            }
+        }
+    ],
+    "links": [
+        [
+            1,
+            0,
+            2,
+            0
+        ],
+        [
+            2,
+            0,
+            3,
+            1
+        ],
+        [
+            3,
+            0,
+            4,
+            0
+        ],
+        [
+            5,
+            0,
+            6,
+            0
+        ],
+        [
+            6,
+            0,
+            7,
+            0
+        ]
+    ]
+}

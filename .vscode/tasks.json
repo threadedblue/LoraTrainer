@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "install-dev",
+            "type": "shell",
+            "command": "python -m venv .venv && . .venv/bin/activate && pip install -U pip && pip install -e .[dev]",
+            "problemMatcher": []
+        },
+        {
+            "label": "lint",
+            "type": "shell",
+            "command": ". .venv/bin/activate && ruff check src tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "test",
+            "type": "shell",
+            "command": ". .venv/bin/activate && pytest -q",
+            "problemMatcher": []
+        },
+        {
+            "label": "link-into-comfyui",
+            "type": "shell",
+            "command": "./scripts/link_into_comfyui.sh ${env:COMFYUI_PATH}",
+            "problemMatcher": []
+        }
+    ]
+}

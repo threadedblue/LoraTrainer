@@ -1,0 +1,28 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.lora-venv/bin/python",
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "-q",
+        "tests"
+    ],
+    "python.analysis.typeCheckingMode": "basic",
+    "ruff.lint.args": [
+        "--fix"
+    ],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.ruff": true
+    },
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        ".lora-venv": true,
+        "_out": true
+    },
+    "terminal.integrated.env.osx": {
+        "PYTHONWARNINGS": "ignore"
+    },
+    "terminal.integrated.env.linux": {
+        "PYTHONWARNINGS": "ignore"
+    }
+}

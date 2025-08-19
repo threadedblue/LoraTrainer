@@ -1,0 +1,71 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Bytecode cache
+*.pyc
+*$py.class
+
+# Virtual environments
+.venv/
+.lora-venv/
+env/
+venv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Unit test / coverage reports
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.mypy_cache/
+.dmypy.json
+.pyre/
+pytestdebug.log
+
+# ---- VS Code ----
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/
+nohup.out
+
+# ---- Data / cache ----
+_cache/
+hf_cache/
+transformers_cache/
+~/.cache/huggingface/
+
+# ---- Training outputs ----
+_out/
+training_outputs/
+checkpoints/
+runs/
+wandb/
+tensorboard/
+
+# ---- ComfyUI specific ----
+comfy_link/
+workflows/*.json.backup
